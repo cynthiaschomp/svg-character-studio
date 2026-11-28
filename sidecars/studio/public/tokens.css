@@ -1,0 +1,37 @@
+/* Eden Semantic Theme Tokens — Canopy Nocturne & Gilded Brass */
+:root {
+  --surface-canvas: #0f1412;
+  --surface-panel: #161d1a;
+  --surface-elevated: #1e2723;
+  --surface-paper: #ffffff;
+  --surface-paper-muted: #f3f1ec;
+  --surface-shirt: #232a27;
+
+  --ink-primary: #f4efe6;
+  --ink-secondary: #b7c0ba;
+  --ink-muted: #84918a;
+  --ink-on-accent: #131815;
+  --ink-cut: #000000;
+
+  --accent-primary: #d4af37;
+  --accent-primary-hover: #e3c155;
+  --accent-soft: rgba(212, 175, 55, 0.14);
+  --accent-border: rgba(212, 175, 55, 0.35);
+
+  --border-subtle: rgba(244, 239, 230, 0.1);
+  --border-strong: rgba(244, 239, 230, 0.22);
+
+  --status-ok: #5ec287;
+  --status-warn: #e0a458;
+  --status-error: #e06c6c;
+  --cut-wire: #d4af37;
+
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+}

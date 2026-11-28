@@ -1,0 +1,21 @@
+# svg-character-studio (llms.txt)
+
+Antigravity plugin (mod) + standalone Node.js SVG vectorizer for generating freestanding bold black-and-white cartoon cut-file characters (NO circle, NO border, NO gray shading) and converting them to Cricut/Silhouette-ready SVGs and transparent PNGs.
+
+## Install as an Antigravity Plugin
+1. `git clone https://github.com/cynthiaschomp/svg-character-studio.git ~/.gemini/config/plugins/svg-character-studio`
+2. `cd ~/.gemini/config/plugins/svg-character-studio/sidecars/studio && npm install`
+3. Restart Antigravity to load the `/svg-character` skill and `Character SVG Studio` side-pane UI (`sidecar://svg-character-studio/studio/`).
+
+## Key Files
+- `plugin.json`: Antigravity plugin manifest (`name: "svg-character-studio"`).
+- `skills/svg-character/SKILL.md`: Slash command `/svg-character` workflow — generates no-circle B&W cartoon ink art via image generator, traces to SVG/PNG, and syncs to the studio gallery.
+- `sidecars/studio/sidecar.json`: Antigravity auxiliary side-pane UI manifest (`SIDECAR_UI_ENTRYPOINT_AUX_PANE`).
+- `sidecars/studio/server.mjs`: Local HTTP server (`PORT` env var, default `4177`) with `/api/gallery`, `/api/vectorize`, `/api/transparent-png`, `/api/upload`, and `/api/generate`.
+- `sidecars/studio/lib/trace-svg.mjs`: CLI script `node trace-svg.mjs <input-image> <slug> [threshold] [turdSize]` -> outputs cut-ready `.svg`, transparent `.png`, and copies to `public/gallery/`.
+- `sidecars/studio/lib/vectorizer.mjs`: `traceToCutSvg(input, { threshold, turdSize, optTolerance })` (Potrace) and `makeTransparentPng(inputPath, threshold)` (ImageMagick).
+- `sidecars/studio/lib/prompt-builder.mjs`: `buildCharacterPrompt({ idea, mood, accessory, prop })` enforcing pure `#000000` on `#FFFFFF` with zero circles/frames/shading.
+
+## Use Without Antigravity (Any AI / Local Browser)
+- Run `cd sidecars/studio && npm install && node server.mjs` and open `http://127.0.0.1:4177`.
+- Or call `node sidecars/studio/lib/trace-svg.mjs <image> <slug>` directly from any AI agent.

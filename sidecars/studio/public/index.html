@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character SVG Studio</title>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Character SVG Studio</h1>
+      <p>Bold hand-inked characters — zero circles, cut-ready for Cricut, Silhouette &amp; merch.</p>
+    </div>
+    <div class="topbar-actions">
+      <label class="btn btn-secondary" for="uploadInput">Turn Image Into SVG</label>
+      <input type="file" id="uploadInput" accept="image/png,image/jpeg,image/webp" hidden />
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <div class="workspace-grid">
+      <!-- Left: Idea Builder for Antigravity Chat -->
+      <section class="card">
+        <h2>Create in Antigravity Chat</h2>
+        <p class="hint">Build your character idea below, copy the 1-line command, and paste it into Antigravity chat — no API keys needed. New characters pop in here automatically.</p>
+
+        <label class="field-label" for="ideaInput">Character Idea</label>
+        <textarea id="ideaInput" rows="3" placeholder="Example: grumpy Highland cow clutching a steaming coffee mug"></textarea>
+
+        <label class="field-label">Quick Mood</label>
+        <div class="chip-row" data-group="mood">
+          <button type="button" class="chip active" data-val="grumpy and half-asleep">Grumpy &amp; Tired</button>
+          <button type="button" class="chip" data-val="frazzled and exhausted">Frazzled</button>
+          <button type="button" class="chip" data-val="sassy unimpressed side-eye">Sassy Side-Eye</button>
+          <button type="button" class="chip" data-val="chaotic caffeinated">Over-Caffeinated</button>
+        </div>
+
+        <label class="field-label">Accessory (Optional)</label>
+        <div class="chip-row" data-group="accessory">
+          <button type="button" class="chip active" data-val="">None</button>
+          <button type="button" class="chip" data-val="an oversized messy hair bow">Big Hair Bow</button>
+          <button type="button" class="chip" data-val="a cozy knit scarf">Cozy Scarf</button>
+          <button type="button" class="chip" data-val="crooked reading glasses">Glasses</button>
+          <button type="button" class="chip" data-val="a messy bun and bandana">Bandana</button>
+        </div>
+
+        <label class="field-label">Prop (Optional)</label>
+        <div class="chip-row" data-group="prop">
+          <button type="button" class="chip active" data-val="a steaming coffee mug">Coffee Mug</button>
+          <button type="button" class="chip" data-val="a steaming takeaway coffee cup">To-Go Coffee</button>
+          <button type="button" class="chip" data-val="an iced coffee cup with straw">Iced Coffee</button>
+          <button type="button" class="chip" data-val="">No Prop</button>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn btn-primary" id="copyChatCmdBtn">Copy /svg-character Command for Chat</button>
+          <button type="button" class="btn btn-secondary" id="copyPromptBtn">Copy Full Style Prompt</button>
+        </div>
+
+        <div class="status-banner" id="statusBanner" role="status"></div>
+
+        <details class="prompt-box">
+          <summary>Show chat command &#9662;</summary>
+          <pre id="promptPreview"></pre>
+        </details>
+      </section>
+
+      <!-- Right: Cut-Ready SVG Preview & Export -->
+      <section class="card">
+        <div class="stage-header">
+          <div>
+            <h2 id="activeTitle">Grumpy Highland Cow</h2>
+            <p class="hint" style="margin:0;">Pure transparent vector — no background, no circle.</p>
+          </div>
+          <div class="mode-tabs" id="modeTabs">
+            <button type="button" class="chip active" data-mode="checker">Clean SVG</button>
+            <button type="button" class="chip" data-mode="wireframe">Cut Lines</button>
+            <button type="button" class="chip" data-mode="merch">Dark Shirt</button>
+            <button type="button" class="chip" data-mode="original">Original</button>
+          </div>
+        </div>
+
+        <div class="preview-stage checker" id="previewStage">
+          <p class="hint">Loading vector preview...</p>
+        </div>
+
+        <div class="sliders-row">
+          <div class="slider-group">
+            <label for="thresholdRange">
+              <span>Line Thickness</span>
+              <strong id="thresholdVal">165</strong>
+            </label>
+            <input type="range" id="thresholdRange" min="70" max="225" value="165" />
+          </div>
+          <div class="slider-group">
+            <label for="speckleRange">
+              <span>Remove Tiny Dots (Easier Weeding)</span>
+              <strong id="speckleVal">12</strong>
+            </label>
+            <input type="range" id="speckleRange" min="0" max="60" value="12" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="downloadSvgBtn">Download Cut-Ready SVG</button>
+          <button type="button" class="btn btn-secondary" id="downloadPngBtn">Download Transparent PNG</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom: Character Gallery (Auto-Syncs with Antigravity Chat) -->
+    <section class="card">
+      <h2>Your Characters</h2>
+      <p class="hint">Any character you create in Antigravity chat appears here automatically. Click one to inspect cut lines or download.</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "eden-svg-character-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone studio to generate bold no-circle cartoon characters and convert them into cut-ready SVGs and transparent PNGs.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "potrace": "^2.1.8"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "svg-character-studio",
+  "displayName": "Character SVG Studio",
+  "version": "1.0.0",
+  "description": "Create fun, bold black-and-white cartoon characters with no circle or border straight from Antigravity chat, automatically converted into cut-ready SVGs and transparent PNGs for Cricut, Silhouette, stickers, and merch.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/svg-character grumpy Highland cow holding a steaming coffee mug",
+    "/svg-character exhausted donkey sitting with an iced coffee cup",
+    "/svg-character sassy raccoon wearing a big bow and holding a teacup"
+  ]
+}
